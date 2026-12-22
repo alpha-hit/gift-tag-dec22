@@ -21,9 +21,15 @@ TAG = (
 )
 
 
+def check_tag(tag: str) -> None:
+    """Gate self-check: 1-120 chars, one line, reads as a gift tag."""
+    assert 1 <= len(tag) <= 120, len(tag)
+    assert "\n" not in tag and tag.strip() == tag
+    assert tag.startswith("To:") and "From:" in tag, tag
+
+
 def main() -> None:
-    assert 1 <= len(TAG) <= 120, len(TAG)
-    assert "\n" not in TAG
+    check_tag(TAG)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", ".")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
